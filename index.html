@@ -1,0 +1,1051 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <TItle>Novelas brasieliras</TItle>
+
+
+
+  <style>
+    :root {
+      --verde-escuro: #064420;
+      --amarelo: #f1d013;
+      --branco: #ffffff;
+      --cinza: #f5f5f5;
+      --gelo: #f1f3f1;
+      --amarelo-pastel: #fffbea;
+      --verde-claro: #eaf7ea;
+    }
+
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      background-color: #f3f6f4;
+      color: #222;
+      font-family: Arial, sans-serif;
+      line-height: 1.6;
+    }
+
+    /* Header estilo SEMANA CULTURAL */
+    .project-header {
+      background: linear-gradient(135deg, #125e16 0%, #0a3d0e 100%);
+      color: white;
+      padding: 40px 20px;
+      text-align: center;
+      border-bottom: 8px solid #f1d013;
+    }
+
+    .project-title {
+      font-size: 3em;
+      font-weight: bold;
+      margin-bottom: 10px;
+      text-transform: uppercase;
+      letter-spacing: 3px;
+      text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+    }
+
+    .project-subtitle {
+      font-size: 1.8em;
+      font-weight: 300;
+      margin-bottom: 30px;
+      opacity: 0.9;
+    }
+
+    .project-info {
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 30px;
+      margin-top: 30px;
+      font-size: 0.9em;
+    }
+
+    .project-info span {
+      background: rgba(255,255,255,0.1);
+      padding: 8px 16px;
+      border-radius: 20px;
+      border: 1px solid rgba(255,255,255,0.2);
+    }
+
+    /* Header principal */
+    header {
+      background-color: #125e16;
+      color: #fff;
+      padding: 20px 20px;
+      text-align: center;
+      border-bottom: 8px solid var(--amarelo);
+    }
+
+    header h1 {
+      font-size: 2.5em;
+      margin-bottom: 15px;
+      text-transform: uppercase;
+      letter-spacing: 2px;
+    }
+
+    header p {
+      font-size: 1.2em;
+      max-width: 800px;
+      margin: 0 auto;
+    }
+
+    /* Seção sobre novelas */
+    .sobre-novelas {
+      background: linear-gradient(135deg, var(--amarelo-pastel) 0%, var(--verde-claro) 100%);
+      padding: 60px 20px;
+      margin: 40px 0;
+    }
+
+    .sobre-content {
+      max-width: 1000px;
+      margin: 0 auto;
+      text-align: center;
+    }
+
+    .sobre-content h2 {
+      color: var(--verde-escuro);
+      font-size: 2.5em;
+      margin-bottom: 30px;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+    }
+
+    .sobre-text {
+      background: white;
+      padding: 40px;
+      border-radius: 15px;
+      box-shadow: 0 8px 32px rgba(0,0,0,0.1);
+      text-align: left;
+      font-size: 1.1em;
+      line-height: 1.8;
+    }
+
+    .sobre-text p {
+      margin-bottom: 20px;
+      color: #333;
+    }
+
+    .destaque {
+      background: var(--amarelo);
+      color: var(--verde-escuro);
+      padding: 3px 8px;
+      border-radius: 4px;
+      font-weight: bold;
+    }
+
+    nav {
+      background-color: var(--amarelo);
+      display: flex;
+      justify-content: center;
+      flex-wrap: wrap;
+      gap: 1rem;
+      padding: 1rem;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+      box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+    }
+
+    nav a {
+      color: var(--verde-escuro);
+      font-weight: bold;
+      text-decoration: none;
+      padding: 0.5rem 1rem;
+      border-radius: 8px;
+      transition: background 0.3s;
+    }
+
+    nav a:hover,
+    nav a:focus {
+      background-color: var(--verde-escuro);
+      color: var(--amarelo);
+      outline: 2px solid var(--amarelo);
+    }
+
+    main {
+      padding: 2rem 1rem;
+      max-width: 1200px;
+      margin: auto;
+    }
+
+    section {
+      margin-bottom: 3rem;
+    }
+
+    section h2 {
+      color: var(--verde-escuro);
+      border-bottom: 2px solid var(--amarelo);
+      padding-bottom: 0.5rem;
+      margin-bottom: 1rem;
+      font-size: 2em;
+    }
+
+    /* cada década */
+    section.decada {
+      padding: 50px 20px;
+      border-radius: 20px;
+      margin: 30px auto;
+      width: 95%;
+      box-shadow: 0 4px 20px rgba(0,0,0,0.1);
+    }
+
+    /* alternar cores entre décadas */
+    section.decada:nth-child(odd) {
+     background-color: #f1d013da; 
+    }
+
+    section.decada:nth-child(even) { 
+    background-color: rgba(26, 105, 30, 0.813)
+    }
+
+    /* títulos */
+    section.decada h2 {
+      color: #003300;
+      text-align: center;
+      margin-bottom: 30px;
+      font-size: 2.2em;
+    }
+
+    /* Carousel */
+    .carousel {
+      position: relative;
+      overflow: hidden;
+      margin: 0 auto;
+    }
+
+    .carousel-track {
+      display: flex;
+      scroll-behavior: smooth;
+      overflow-x: auto;
+      scroll-snap-type: x mandatory;
+      gap: 1.5rem;
+      padding: 1rem;
+      scrollbar-width: none;
+      -ms-overflow-style: none;
+    }
+
+    .carousel-track::-webkit-scrollbar {
+      display: none;
+    }
+
+    .carousel .card {
+      flex: 0 0 300px;
+      box-sizing: border-box;
+      background: var(--branco);
+      color: #333;
+      padding: 1.5rem;
+      border-radius: 1rem;
+      scroll-snap-align: start;
+      transition: transform 0.3s;
+      border-left: 6px solid var(--verde-escuro);
+      box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+    }
+
+    .carousel .card img {
+      width: 100%;
+      height: 180px;
+      object-fit: cover;
+      border-radius: 0.8rem;
+      margin-bottom: 1rem;
+    }
+
+    .carousel .card h3 {
+      color: var(--verde-escuro);
+      margin-bottom: 0.5rem;
+      font-size: 1.2em;
+    }
+
+    .carousel .card p {
+      margin-bottom: 0.5rem;
+      font-size: 0.95em;
+    }
+
+    .carousel .card:focus-within {
+      outline: 3px solid var(--amarelo);
+      transform: scale(1.02);
+    }
+
+    .carousel-controls {
+      position: absolute;
+      top: 50%;
+      width: 100%;
+      display: flex;
+      justify-content: space-between;
+      transform: translateY(-50%);
+      pointer-events: none;
+      padding: 0 10px;
+    }
+
+    .carousel-controls button {
+      background: rgba(255, 215, 0, 0.9);
+      border: none;
+      color: #064420;
+      font-size: 1.5rem;
+      border-radius: 50%;
+      width: 3rem;
+      height: 3rem;
+      cursor: pointer;
+      pointer-events: all;
+      transition: background 0.3s;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .carousel-controls button:hover {
+      background: #ffd700;
+    }
+
+    .carousel-controls button:focus {
+      outline: 3px solid #064420;
+      outline-offset: 2px;
+    }
+
+    footer {
+      background-color: var(--verde-escuro);
+      color: var(--amarelo);
+      text-align: center;
+      padding: 2rem 1rem;
+      margin-top: 40px;
+    }
+
+    .footer-content {
+      max-width: 800px;
+      margin: 0 auto;
+    }
+
+    .footer-content p {
+      margin-bottom: 1rem;
+    }
+
+    :focus { 
+      outline: 3px solid var(--amarelo); 
+      outline-offset: 3px; 
+    }
+
+    .skip-link {
+      position: absolute;
+      top: -40px;
+      left: 10px;
+      background: var(--amarelo);
+      color: var(--verde-escuro);
+      padding: 8px 16px;
+      z-index: 1000;
+      border-radius: 8px;
+      text-decoration: none;
+      font-weight: bold;
+      transition: top 0.3s;
+    }
+
+    .skip-link:focus { 
+      top: 10px; 
+    }
+
+    /* Responsivo */
+    @media (max-width: 768px) {
+      .project-title {
+        font-size: 2em;
+      }
+      
+      .project-subtitle {
+        font-size: 1.3em;
+      }
+      
+      .carousel-controls button {
+        width: 2.5rem;
+        height: 2.5rem;
+        font-size: 1.2rem;
+      }
+      
+      .carousel .card {
+        flex: 0 0 280px;
+      }
+    }
+  </style>
+</head>
+<body>
+  <a href="#conteudo" class="skip-link">Pular para o conteúdo principal</a>
+
+<header>
+  <div class="header-container">
+      <h1>Cenas do Brasil</h1>
+      <p>Novelas Brasileiras</p>
+    </div>
+</header>
+
+
+    <nav aria-label="Navegação principal por décadas">
+    <a href="#1950">1950</a>
+    <a href="#1960">1960</a>
+    <a href="#1970">1970</a>
+    <a href="#198090">1980</a>
+    <a href="#198090">1990</a>
+    <a href="#2000">2000</a>
+    <a href="#2010">2010</a>
+    <a href="#2020">2020</a>
+  </nav>
+
+  <!-- Seção Sobre Novelas -->
+  <section class="sobre-novelas" aria-labelledby="sobre-novelas-title">
+    <div class="sobre-content">
+      <h2 id="sobre-novelas-title">Sobre este Projeto<br></h2>
+      <div class="sobre-text">
+        <p>As novelas brasileiras são muito mais do que entretenimento - elas são <span class="destaque">espelhos da sociedade</span>, <span class="destaque">registros históricos</span> e <span class="destaque">agentes de transformação cultural</span>. Desde as pioneiras transmissões ao vivo na década de 1950 até as produções atuais com efeitos especiais e temáticas contemporâneas, as novelas acompanharam e influenciaram a evolução do Brasil.</p>
+        
+        <p>Este projeto nasceu da união entre <span class="destaque">tecnologia e cultura</span>, explorando como a teledramaturgia brasileira retratou nossas raízes, diversidade e identidade nacional. Cada década traz histórias que marcaram gerações, refletindo mudanças sociais, comportamentais e tecnológicas do país.</p>
+        
+        <p>Mais do que um exercício técnico, esta linha do tempo propõe um <span class="destaque">olhar sensível às nossas raízes</span>, convidando à reflexão sobre nossa identidade e à valorização da cultura brasileira — sempre com atenção à inclusão digital e ao acesso equitativo à informação.</p>
+      </div>
+    </div>
+  </section>
+
+
+  <main id="conteudo">
+    <!-- 1950 - Carrossel -->
+    <section id="1950" class="decada" aria-labelledby="anos50">
+      <h2 id="anos50"> 1950 - A Primeira Novela!</h2>
+      <div class="carousel" role="region" aria-label="Novelas dos anos 1950">
+        <div class="carousel-track" tabindex="0">
+          <article class="card">
+            <img src="img/19501.png" alt="Cena de Sua Vida Me Pertence, primeira novela brasileira">
+            <h3>Sua Vida Me Pertence (1951)</h3>
+            <p><strong>Emissora:</strong> TV Tupi</p>
+            <p><strong>Gênero:</strong> Drama</p>
+            <p><strong>Atores:</strong> Vida Alves, Walter Forster.</p>
+            <p><strong>Curiosidade:</strong> Primeira novela brasileira e primeiro beijo da TV!</p>
+          </article>
+           <article class="card">
+              <h3>Sua Vida Me Pertence</h3>
+            <p><strong></strong> Reconhecida como a primeira novela brasileira da história, exibida pela TV Tupi. Transmitida ao vivo e em preto e branco, protagonizada por Vida Alves e Walter Forster, ficou marcada pelo primeiro beijo na TV brasileira. Apesar de sua simplicidade, “Sua Vida Me Pertence” estabeleceu as bases para o desenvolvimento das novelas brasileiras, influenciando roteiros, atuações e a forma de produção televisiva nas décadas posteriores.</p>
+           </article>
+          <article class="card">
+            <img src="img/1950.jpg" alt="Cena de Sua Vida Me Pertence">
+            <img src="img/sua-vida-me-pertence.jpg" alt="Cena de Sua Vida Me Pertence">
+
+          </article>
+          <article class="card">
+              <h3>Sua Vida Me Pertence</h3>
+            <p><strong></strong> Exigia grande improvisação dos atores e da equipe técnica, além de apresentar capítulos curtos. Tornou-se histórica por exibir o primeiro beijo na televisão brasileira, causando grande repercussão e consolidando a teledramaturgia no país. A obra também marcou o pioneirismo feminino na televisão, com a atriz Vida Alves se destacando em um papel de relevância cultural, e introduziu conceitos narrativos que se tornariam padrão nas novelas brasileiras.</p>
+           </article>
+        </div>
+        <div class="carousel-controls">
+          <button class="prev-50" aria-label="Voltar para novela anterior">&#10094;</button>
+          <button class="next-50" aria-label="Avançar para próxima novela">&#10095;</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 1960 - Carrossel -->
+    <section id="1960" class="decada" aria-labelledby="anos60">
+      <h2 id="anos60"> Década de 1960 - Conquistas</h2>
+      <div class="carousel" role="region" aria-label="Novelas dos anos 1960">
+        <div class="carousel-track" tabindex="0">
+          <article class="card">
+            <img src="img/1960.jpg" alt="Cena de O Direito de Nascer">
+            <h3>O Direito de Nascer (1964)</h3>
+            <p><strong>Emissora:</strong> TV Tupi</p>
+            <p><strong>Gênero:</strong> Drama</p>
+            <p><strong>Atores:</strong> Nathália Timberg, Rolando Boldrin, Isaura Bruno.</p>
+            <p><strong>Curiosidade:</strong>O último capítulo foi exibido em telões no Ginásio do Ibirapuera e no Maracanãzinho para o público que não tinha TV em casa.</p>
+          </article>
+
+            <article class="card">
+            <img src="img/ilusoes.jpg" alt="Cena de Redenção">
+            <h3>Ilusões Perdidas (1965)</h3>
+            <p><strong>Emissora:</strong> Globo</p>
+            <p><strong>Gênero:</strong> Drama</p>
+            <p><strong>Atores:</strong> Norma Blum, Reginaldo Faria, Sebastião Vasconcelos.</p>
+            <p><strong>Curiosidade:</strong> foi marcada por uma mudança de horário devido à censura, sendo exibida inicialmente às 19h30 e depois transferida para as 22h.</p>
+          </article>
+
+          <article class="card">
+            <img src="img/1966.webp" alt="Cena de Redenção">
+            <h3>Redenção (1966)</h3>
+            <p><strong>Emissora:</strong> TV Excelsior</p>
+            <p><strong>Gênero:</strong> Drama</p>
+            <p><strong>Atores:</strong> Francisco Cuoco e Miriam Mehler e Fernanda Montenegro.</p>
+            <p><strong>Curiosidade:</strong> Permaneceu no ar por mais de 2 anos, com 596 capítulos. Até hoje, Redenção mantém o título de maior novela em número de capítulos da TV nacional.</p>
+          </article>
+          <article class="card">
+            <img src="img/1969.jpg" alt="Cena de Véu de Noiva">
+            <h3>Véu de Noiva (1969)</h3>
+            <p><strong>Emissora:</strong> Rede Globo</p>
+            <p><strong>Gênero:</strong> Romance</p>
+            <p><strong>Atores:</strong> Regina Duarte, Cláudio Marzo, Betty Faria e Zilka Salaberry.</p>
+            <p><strong>Curiosidade:</strong> Primeira produção brasileira a incluir cenas reais de automobilismo, utilizando carros de corrida e gravações realizadas em autódromos de verdade.</p>
+          </article>
+                    <article class="card">
+            <img src="img/ninoo.jpg" alt="Cena de Véu de Noiva">
+            <h3>Nino, o Italianinho (1969)</h3>
+            <p><strong>Emissora:</strong>  TV Tupi</p>
+            <p><strong>Gênero:</strong> Drama, Romance</p>
+            <p><strong>Atores:</strong> Tony Ramos, Ana Rosa, Aracy Balabanian e Bibi Vogel.</p>
+            <p><strong>Curiosidade:</strong> Destacou-se pelo retrato realista da imigração italiana no Brasil. O sotaque e os costumes italianos foram mostrados com riqueza de detalhes, algo inovador para a época.</p>
+          </article>
+        </div>
+        <div class="carousel-controls">
+          <button class="prev-60" aria-label="Voltar para novela anterior">&#10094;</button>
+          <button class="next-60" aria-label="Avançar para próxima novela">&#10095;</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 1970 - Carrossel -->
+    <section id="1970" class="decada" aria-labelledby="anos70">
+      <h2 id="anos70"> Sucessos de 1970</h2>
+      <div class="carousel" role="region" aria-label="Novelas dos anos 1970">
+        <div class="carousel-track" tabindex="0">
+          <article class="card">
+            <img src="img/bemamado.jpg" alt="Cena de Irmãos Coragem">
+            <h3>O Bem-Amado (1973)</h3>
+            <p><strong>Emissora:</strong> Globo</p>
+            <p><strong>Gênero:</strong> Aventura</p>
+            <p><strong>Atores:</strong> Paulo Gracindo, Emiliano Queiroz, Sandra Bréa.</p>
+            <p><strong>Curiosidade:</strong> Além de ser a primeira novela colorida, a trama também é lembrada por sua crítica velada à Ditadura Militar e por ter sido a primeira novela brasileira a ser exportada.</p>
+          </article>
+          <article class="card">
+            <img src="img/selva.webp" alt="Cena de O Bem Amado">
+            <h3>Selva de Pedra (1972)</h3>
+            <p><strong>Emissora:</strong> Globo</p>
+            <p><strong>Gênero:</strong> Drama</p>
+            <p><strong>Atores:</strong> Regina Duarte, Léa Garcia, Glória Pires, Francisco Cuoco.</p>
+            <p><strong>Curiosidade:</strong> No capítulo 152, a novela atingiu 100% de audiência no Rio de Janeiro, um recorde jamais repetido. O país parou para descobrir a identidade de Simone, que havia fingido a própria morte.</p>
+          </article>
+          <article class="card">
+            <img src="img/gabiii.webp" alt="Cena de Gabriela">
+            <h3>Gabriela (1975)</h3>
+            <p><strong>Emissora:</strong> Globo</p>
+            <p><strong>Gênero:</strong> Romance</p>
+            <p><strong>Atores:</strong>Sônia Braga, Marco Nanini, Paulo Gracindo.</p>
+            <p><strong>Curiosidade:</strong> Baseada em Jorge Amado, destacou-se pelo romance e sensualidade na Bahia dos anos 1920, lançando Sônia Braga e tornando-se um marco na TV brasileira.</p>
+          </article>
+          <article class="card">
+            <img src="img/isaura.jpg" alt="Cena de O Bem Amado">
+            <h3> Escrava Isaura (1976)</h3>
+            <p><strong>Emissora:</strong> Globo</p>
+            <p><strong>Gênero:</strong> Drama/Romance </p>
+            <p><strong>Atores:</strong> Lucélia Santos, Rubens de Falco, Norma Blum.</p>
+            <p><strong>Curiosidade:</strong> Uma das primeiras produções brasileiras a ganhar dublagem e ser exibida em diversos países, contribuindo para popularizar as novelas brasileiras no exterior.</p>
+          </article>
+          <article class="card">
+            <img src="img/dance.avif" alt="Cena de Gabriela">
+            <h3> Dancin’ Days (1978)</h3>
+            <p><strong>Emissora:</strong> Globo</p>
+            <p><strong>Gênero:</strong> Drama/Musical</p>
+            <p><strong>Atores:</strong> Sônia Braga, Paulo Autran</p>
+            <p><strong>Curiosidade:</strong> Trouxe a era disco para a TV, influenciando a moda e a música no Brasil. Com Sônia Braga e Glória Menezes, a novela se tornou um ícone cultural dos anos 1970.</p>
+          </article>
+        </div>
+        <div class="carousel-controls">
+          <button class="prev-70" aria-label="Voltar para novela anterior">&#10094;</button>
+          <button class="next-70" aria-label="Avançar para próxima novela">&#10095;</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- 1980 - Carrossel -->
+    <section id="198090" class="decada" aria-labelledby="anos80e90">
+  <h2 id="anos80">Clássicos de 1980 e 1990</h2>
+  <div class="carousel" role="region" aria-label="Novelas dos anos 1980 e 1990">
+    <div class="carousel-track" tabindex="0">
+      
+      <!-- 1980 -->
+      <article class="card">
+        <img src="img/baila.webp" alt="Cena de Baila Comigo">
+        <h3>Baila Comigo (1981)</h3>
+        <p><strong>Emissora:</strong> Globo</p>
+        <p><strong>Gênero:</strong> Romance</p>
+        <p><strong>Atores:</strong> Tony Ramos, Raul Cortez, Susana Vieira, Fernando Torres</p>
+        <p><strong>Curiosidade:</strong> A trilha sonora fez muito sucesso — a música de abertura, “Baila Comigo” (Rita Lee), tornou-se um clássico das novelas.</p>
+      </article>
+
+      <article class="card">
+        <img src="img/roquee.webp" alt="Cena de Roque Santeiro">
+        <h3>Roque Santeiro (1985)</h3>
+        <p><strong>Emissora:</strong> Globo</p>
+        <p><strong>Gênero:</strong> Comédia Dramática</p>
+        <p><strong>Atores:</strong> Lima Duarte, Regina Duarte, José Wilker</p>
+        <p><strong>Curiosidade:</strong> Foi proibida pela censura em 1975 e só exibida dez anos depois, tornando-se um dos maiores sucessos da TV brasileira.</p>
+      </article>
+
+      <article class="card">
+        <img src="img/valet.jpg" alt="Cena de Vale Tudo">
+        <h3>Vale Tudo (1988)</h3>
+        <p><strong>Emissora:</strong> Globo</p>
+        <p><strong>Gênero:</strong> Drama</p>
+        <p><strong>Atores:</strong> Regina Duarte, Glória Menezes, Beatriz Segall</p>
+        <p><strong>Curiosidade:</strong> O final misterioso, com a famosa pergunta “Quem matou Odete Roitman?”, virou um fenômeno cultural no Brasil.</p>
+      </article>
+
+      <!-- 1990 -->
+      <article class="card">
+        <img src="img/rainha.avif" alt="Cena de Rainha da Sucata">
+        <h3>Rainha da Sucata (1990)</h3>
+        <p><strong>Emissora:</strong> Globo</p>
+        <p><strong>Gênero:</strong> Comédia Dramática</p>
+        <p><strong>Atores:</strong> Regina Duarte, Tony Ramos, Glória Menezes</p>
+        <p><strong>Curiosidade:</strong> Marcou a transição dos anos 1980 para 1990 com crítica ao consumismo e aos “novos ricos”.</p>
+      </article>
+
+      <article class="card">
+        <img src="img/areiaa.jpg" alt="Cena de Mulheres de Areia">
+        <h3>Mulheres de Areia (1993)</h3>
+        <p><strong>Emissora:</strong> Globo</p>
+        <p><strong>Gênero:</strong> Drama</p>
+        <p><strong>Atores:</strong> Glória Pires, Guilherme Fontes, Raul Cortez</p>
+        <p><strong>Curiosidade:</strong> Glória Pires interpretou gêmeas idênticas — Ruth e Raquel — com enorme sucesso de público e crítica.</p>
+      </article>
+
+      <article class="card">
+        <img src="img/quatro.avif" alt="Cena de Quatro por Quatro">
+        <h3>Quatro por Quatro (1994)</h3>
+        <p><strong>Emissora:</strong> Globo</p>
+        <p><strong>Gênero:</strong> Comédia</p>
+        <p><strong>Atores:</strong> Elizabeth Savalla, Letícia Spiller, Eri Johnson</p>
+        <p><strong>Curiosidade:</strong> Quatro mulheres se unem em um pacto de vingança contra os ex-parceiros que as traíram, em uma trama que mistura humor, romance e ação.</p>
+      </article>
+
+      <article class="card">
+        <img src="img/terra.jpg" alt="Cena de Terra Nostra">
+        <h3>Terra Nostra (1999)</h3>
+        <p><strong>Emissora:</strong> Globo</p>
+        <p><strong>Gênero:</strong> Romance</p>
+        <p><strong>Atores:</strong> Ana Paula Arósio, Thiago Lacerda, Raul Cortez</p>
+        <p><strong>Curiosidade:</strong> Retratou a imigração italiana no Brasil e teve enorme sucesso internacional.</p>
+      </article>
+
+    </div>
+
+    <div class="carousel-controls">
+      <button class="prev-80" aria-label="Voltar para novela anterior">&#10094;</button>
+      <button class="next-80" aria-label="Avançar para próxima novela">&#10095;</button>
+    </div>
+  </div>
+</section>
+
+
+
+
+    <!-- 2000 - GRID SIMPLES -->
+    <section id="2000" class="decada" aria-labelledby="anos2000">
+      <h2 id="anos2000">Memórias de uma década dourada</h2>
+      
+      <style>
+        .grid-simples {
+          display: grid;
+          grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+          gap: 1.5rem;
+          padding: 1rem 0;
+        }
+        
+        .card-simples {
+          background: var(--branco);
+          border-radius: 12px;
+          padding: 1.5rem;
+          box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+          border-left: 4px solid var(--verde-escuro);
+          text-align: center;
+        }
+        
+        .card-simples img {
+          width: 100%;
+          height: 160px;
+          object-fit: cover;
+          border-radius: 8px;
+          margin-bottom: 1rem;
+        }
+        
+        .card-simples h3 {
+          color: var(--verde-escuro);
+          font-size: 1.2em;
+          margin-bottom: 0.8rem;
+        }
+        
+        .card-simples .info {
+          color: #555;
+          font-size: 0.9em;
+          margin-bottom: 0.4rem;
+        }
+        
+        .card-simples .ano {
+          color: var(--verde-escuro);
+          font-weight: bold;
+          font-size: 1em;
+          margin-bottom: 0.5rem;
+        }
+      </style>
+      
+      <div class="grid-simples">
+
+          <article class="card-simples" tabindex="0">
+          <img src="img/globo-o-cravo-e-a-rosa-catarina-e-petruchio_6438.jpeg" alt="Cravo e a Rosa">
+          <h3> O Cravo e a Rosa (2000)</h3>
+          <p class="info"><strong>Gênero:</strong> Comédia Romântica</p>
+        </article>
+
+        <article class="card-simples" tabindex="0">
+          <img src="img/sandy.jpg" alt="Estrela-Guia">
+          <h3> Estrela-Guia (2001)</h3>
+          <p class="info"><strong>Gênero:</strong> Drama</p>
+        </article>
+
+        <article class="card-simples" tabindex="0">
+          <img src="img/vera.jpg" alt="O Clone">
+          <h3>O Clone (2001)</h3>
+          <p class="info"><strong>Gênero:</strong> Drama/Romance</p>
+        </article>
+
+          <article class="card-simples" tabindex="0">
+          <img src="img/choco.jpeg" alt="Da Cor do Pecado">
+          <h3>Chocolate com Pimenta (2003)</h3>
+          <p class="info"><strong>Gênero:</strong> Romance</p>
+        </article>
+
+        <article class="card-simples" tabindex="0">
+          <img src="img/cor.jpg" alt="Da Cor do Pecado">
+          <h3>Da Cor do Pecado (2004)</h3>
+          <p class="info"><strong>Gênero:</strong> Romance</p>
+        </article>
+
+        <article class="card-simples" tabindex="0">
+          <img src="img/américa.webp" alt="América">
+          <h3>América (2005)</h3>
+          <p class="info"><strong>Gênero:</strong> Drama</p>
+        </article>
+
+        <article class="card-simples" tabindex="0">
+          <img src="img/cobrraaass.webp" alt="Cobras & Lagartos">
+          <h3>Cobras & Lagartos (2006)</h3>
+          <div class="ano"></div>
+          <p class="info"><strong>Gênero:</strong> Comédia</p>
+        </article>
+
+        <article class="card-simples" tabindex="0">
+          <img src="img/duas caras.jpg" alt="Duas Caras">
+          <h3>Duas Caras (2007)</h3>
+          <div class="ano"></div>
+          <p class="info"><strong>Gênero:</strong> Drama</p>
+        </article>
+
+        <article class="card-simples" tabindex="0">
+          <img src="img/final india.jpg" alt="Caminho das Índias">
+          <h3>Caminho das Índias (2009)</h3>
+          <p class="info"><strong>Gênero:</strong> Romance</p>
+        </article>
+      </div>
+    </section>
+
+
+
+
+
+<!-- 11111111111111111111111111111111111 -->
+  
+    <!-- 2010 - Carrossel -->
+    <section id="2010" class="decada" aria-labelledby="anos2010">
+      <h2 id="anos2010"> Década de 2010</h2>
+      <div class="carousel" role="region" aria-label="Novelas dos anos 2010">
+        <div class="carousel-track" tabindex="0">
+          <article class="card">
+            <img src="img/titi.jpg" alt="Cena de Ti Ti Ti">
+            <h3>  Ti Ti Ti (2010)</h3>
+            <p><strong>Emissora:</strong> Globo</p>
+            <p><strong>Gênero:</strong> Comédia Dramática</p>
+            <p><strong>Atores:</strong> Cláudia Raia, Caio Castro, Isis Valverde.</p>
+            <p><strong>Curiosidade:</strong> Ti Ti Ti (2010) foi a primeira novela da TV Globo a ser gravada e exibida inteiramente em alta definição (HDTV).</p>
+          </article>
+          
+          <article class="card">
+            <img src="img/ribe.jpg" alt="Cena de Ribeirão do Tempo">
+            <h3>Ribeirão do Tempo (2010)</h3>
+            <p><strong>Emissora:</strong> Record</p>
+            <p><strong>Gênero:</strong> Drama Rural</p>
+            <p><strong>Atores:</strong> Bianca Rinaldi, Caio Junqueira, André Di Biase.</p>
+            <p><strong>Curiosidade:</strong> A trama explorou temas como preservação histórica, meio ambiente, democracia e ditadura. </p>
+          </article>
+
+          <article class="card">
+            <img src="img/cheias.jpg" alt="Cena de Cheias de Charme">
+            <h3>Cheias de Charme (2012)</h3>
+            <p><strong>Emissora:</strong> Globo</p>
+            <p><strong>Gênero:</strong> Comédia</p>
+            <p><strong>Atores:</strong> Taís Araújo, Leandra Leal, Isabelle Drummond.</p>
+            <p><strong>Curiosidade:</strong> Três empregadas domésticas formam um grupo musical de sucesso.</p>
+          </article>
+
+          <article class="card">
+            <img src="img/carmi.png" alt="Cena de Avenida Brasil">
+            <h3>Avenida Brasil (2012)</h3>
+            <p><strong>Emissora:</strong> Globo</p>
+            <p><strong>Gênero:</strong> Drama</p>
+            <p><strong>Atores:</strong> Débora Falabella, Murilo Benício, Adriana Esteves, Cauã Reymond.</p>
+            <p><strong>Curiosidade:</strong> O último capítulo da novela foi assistido por mais de 80 milhões de brasileiros.</p>
+          </article>
+
+          <article class="card">
+            <img src="img/os10.webp" alt="Cena de Os Dez Mandamentos">
+            <h3>Os Dez Mandamentos (2015)</h3>
+            <p><strong>Emissora:</strong> Record</p>
+            <p><strong>Gênero:</strong> Drama Bíblico</p>
+            <p><strong>Atores:</strong> Guilherme Winter, Sérgio Marone, Camila Rodrigues.</p>
+            <p><strong>Curiosidade:</strong> O sucesso da novela foi tanto que gerou uma adaptação para os cinemas, com cenas inéditas e um final exclusivo.</p>
+          </article>
+
+            <article class="card">
+            <img src="img/malha.jpg" alt="Cena de Malhação">
+            <h3>Malhação Sonhos (2014)</h3>
+            <p><strong>Emissora:</strong> Globo</p>
+            <p><strong>Gênero:</strong> Drama / Romance</p>
+            <p><strong>Atores:</strong> Isabella Ribeiro, Rafael Vitti, Felipe Simas, Emanuelle Araújo.</p>
+            <p><strong>Curiosidade:</strong> Muitos atores da novela eram, na vida real, músicos, o que ajudou a dar mais autenticidade às cenas musicais.</p>
+          </article>
+
+          <article class="card">
+            <img src="img/império.jpeg" alt="Cena de Império">
+            <h3>Império (2014)</h3>
+            <p><strong>Emissora:</strong> Globo</p>
+            <p><strong>Gênero:</strong> Drama</p>
+            <p><strong>Atores:</strong> Alexandre Nero, Lília Cabral, Marina Ruy Barbosa.</p>
+            <p><strong>Curiosidade:</strong> Última novela das 21h escrita por Aguinaldo Silva.</p>
+          </article>
+
+          <article class="card">
+            <img src="img/for.jpg" alt="Cena de A Força do Querer">
+            <h3>A Força do Querer (2017)</h3>
+            <p><strong>Emissora:</strong> Globo</p>
+            <p><strong>Gênero:</strong> Drama</p>
+            <p><strong>Atores:</strong> Isis Valverde, Paolla Oliveira e Juliana Paes.</p>
+            <p><strong>Curiosidade:</strong>Primeira novela com protagonista transgênero. A trama abordou violência doméstica, vícios e preconceito, gerando grande impacto social.</p>
+          </article>
+        </div>
+        <div class="carousel-controls">
+          <button class="prev-10" aria-label="Voltar para novela anterior">&#10094;</button>
+          <button class="next-10" aria-label="Avançar para próxima novela">&#10095;</button>
+        </div>
+      </div>
+    </section>    
+
+    <!-- 2020-2025 - GRID SIMPLIFICADO -->
+    <section id="2020" class="decada" aria-labelledby="anos2020">
+      <h2 id="anos2020">Das Memórias à Atualidade</h2>
+      
+      <style>
+        .grid-simples {
+          display: grid;
+          grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+          gap: 2rem;
+          padding: 2rem 0;
+        }
+        
+        .card-simples {
+          background: var(--branco);
+          border-radius: 15px;
+          padding: 1.5rem;
+          box-shadow: 0 6px 20px rgba(0,0,0,0.1);
+          border-left: 5px solid var(--verde-escuro);
+          text-align: center;
+          transition: transform 0.3s ease;
+        }
+        
+        .card-simples:hover {
+          transform: translateY(-5px);
+        }
+        
+        .card-simples img {
+          width: 100%;
+          height: 220px;
+          object-fit: cover;
+          border-radius: 10px;
+          margin-bottom: 1.2rem;
+        }
+        
+        .card-simples h3 {
+          color: var(--verde-escuro);
+          font-size: 1.3em;
+          margin-bottom: 0.5rem;
+          font-weight: bold;
+        }
+        
+        .card-simples .ano {
+          color: #666;
+          font-size: 1.1em;
+          font-weight: 600;
+        }
+      </style>
+      
+      <div class="grid-simples">
+
+        <article class="card-simples" tabindex="0">
+          <img src="img/amorsem.jpg" alt="Elas por Elas">
+          <h3>Amor sem Igual</h3>
+          <div class="ano">2020</div>
+        </article>
+
+        <article class="card-simples" tabindex="0">
+          <img src="img/mordemae.jpeg" alt="Amor de Mãe">
+          <h3>Amor de Mãe</h3>
+          <div class="ano">2019-2021</div>
+        </article>
+
+        <article class="card-simples" tabindex="0">
+          <img src="img/quempo.jpg" alt="Salve-se Quem Puder">
+          <h3>Salve-se Quem Puder</h3>
+          <div class="ano">2020</div>
+        </article>
+
+        <article class="card-simples" tabindex="0">
+          <img src="img/lugarsol.avif" alt="Um Lugar ao Sol">
+          <h3>Um Lugar ao Sol</h3>
+          <div class="ano">2021-2022</div>
+        </article>
+
+        <article class="card-simples" tabindex="0">
+          <img src="img/pantanal.jpg" alt="Pantanal">
+          <h3>Pantanal</h3>
+          <div class="ano">2022</div>
+        </article>
+
+        <article class="card-simples" tabindex="0">
+          <img src="img/travessia-novela-das-nove-quando-comeca.webp" alt="Travessia">
+          <h3>Travessia</h3>
+          <div class="ano">2022-2023</div>
+        </article>
+
+        <article class="card-simples" tabindex="0">
+          <img src="img/nafé.jpg" alt="Vai na Fé">
+          <h3>Vai na Fé</h3>
+          <div class="ano">2023</div>
+        </article>
+
+        <article class="card-simples" tabindex="0">
+          <img src="img/family.avif" alt="Família É Tudo">
+          <h3>Família É Tudo</h3>
+          <div class="ano">2024</div>
+        </article>
+
+        <article class="card-simples" tabindex="0">
+          <img src="img/eta.jpg" alt="No Rancho Fundo">
+          <h3>Êta Mundo Melhor!</h3>
+          <div class="ano">2025</div>
+        </article>
+      </div>
+    </section>
+  </main>
+
+
+
+     <footer>
+  <div class="footer-content">
+    <p><strong>Desenvolvido por:</strong> Cibele Elói Ferreira</p>
+    <p><strong>Programação Front-End</strong> | <strong>Semana Cultural SENAI Nami Jafet</strong></p>
+  </div>
+</footer>
+
+
+  <script>
+    // Função para configurar carrosséis
+    function setupCarousel(prevBtn, nextBtn, trackSelector) {
+      const track = document.querySelector(trackSelector);
+      if (!track) return;
+      
+      const next = () => {
+        track.scrollBy({ left: track.clientWidth / 1.05, behavior: 'smooth' });
+      };
+      
+      const prev = () => {
+        track.scrollBy({ left: -track.clientWidth / 1.05, behavior: 'smooth' });
+      };
+
+      // Clique do mouse
+      if (prevBtn) prevBtn.addEventListener('click', prev);
+      if (nextBtn) nextBtn.addEventListener('click', next);
+      
+      // Teclado (Enter e Espaço)
+      if (prevBtn) {
+        prevBtn.addEventListener('keydown', (e) => {
+          if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            prev();
+          }
+        });
+      }
+      
+      if (nextBtn) {
+        nextBtn.addEventListener('keydown', (e) => {
+          if (e.key === 'Enter' || e.key === ' ') {
+            e.preventDefault();
+            next();
+          }
+        });
+      }
+    }
+
+    // Configurar todos os carrosséis
+    setupCarousel(
+      document.querySelector('.prev-50'),
+      document.querySelector('.next-50'),
+      '#anos50 + .carousel .carousel-track'
+    );
+    
+    setupCarousel(
+      document.querySelector('.prev-60'),
+      document.querySelector('.next-60'),
+      '#anos60 + .carousel .carousel-track'
+    );
+    
+    setupCarousel(
+      document.querySelector('.prev-70'),
+      document.querySelector('.next-70'),
+      '#anos70 + .carousel .carousel-track'
+    );
+    
+    setupCarousel(
+      document.querySelector('.prev-80'),
+      document.querySelector('.next-80'),
+      '#anos80 + .carousel .carousel-track'
+    );
+    
+    setupCarousel(
+      document.querySelector('.prev-90'),
+      document.querySelector('.next-90'),
+      '#anos90 + .carousel .carousel-track'
+    );
+    
+    setupCarousel(
+      document.querySelector('.prev-00'),
+      document.querySelector('.next-00'),
+      '#anos2000 + .carousel .carousel-track'
+    );
+    
+    setupCarousel(
+      document.querySelector('.prev-10'),
+      document.querySelector('.next-10'),
+      '#anos2010 + .carousel .carousel-track'
+    );
+    
+    setupCarousel(
+      document.querySelector('.prev-20'),
+      document.querySelector('.next-20'),
+      '#anos2020 + .carousel .carousel-track'
+    );
+
+    // Atalhos de teclado para acessibilidade
+    document.addEventListener('keydown', (e) => {
+      // Ctrl + 1 - Ir para navegação
+      if (e.ctrlKey && e.key === '1') {
+        e.preventDefault();
+        document.querySelector('nav').focus();
+      }
+      
+      // Ctrl + 2 - Ir para conteúdo principal
+      if (e.ctrlKey && e.key === '2') {
+        e.preventDefault();
+        document.querySelector('#conteudo').focus();
+      }
+    });
+  </script>
+
+  
+</body>
+</html>
